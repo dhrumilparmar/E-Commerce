@@ -1,0 +1,13 @@
+# Added by code-review-graph
+.code-review-graph/
+cursorcam-output/
+
+# Dependencies & node_modules
+node_modules/
+**/node_modules/
+
+# Credentials & environment variables
+.env
+.env.*
+*.pem
+credentials.json
