@@ -34,11 +34,9 @@ pipeline {
 
         stage('Frontend Build & Lint') {
             steps {
-                echo 'Installing frontend dependencies, linting, and building...'
+                echo 'Installing frontend dependencies, linting, and building via Docker...'
                 dir('frontend') {
-                    sh 'npm install'
-                    sh 'npm run lint'
-                    sh 'npm run build'
+                    sh 'docker run --rm -v $(pwd):/app -w /app node:20-alpine sh -c "npm install && npm run lint && npm run build"'
                 }
             }
         }
