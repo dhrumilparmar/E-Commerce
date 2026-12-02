@@ -8,12 +8,14 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                // Automatically integrates with Jenkins SCM / Multibranch / GitHub Webhook triggers
-                try {
-                    checkout scm
-                } catch (Exception e) {
-                    echo 'Falling back to explicit Git checkout...'
-                    git branch: env.BRANCH_NAME ?: 'dev', url: 'https://github.com/dhrumilparmar/E-Commerce.git'
+                script {
+                    // Automatically integrates with Jenkins SCM / Multibranch / GitHub Webhook triggers
+                    try {
+                        checkout scm
+                    } catch (Exception e) {
+                        echo 'Falling back to explicit Git checkout...'
+                        git branch: env.BRANCH_NAME ?: 'dev', url: 'https://github.com/dhrumilparmar/E-Commerce.git'
+                    }
                 }
             }
         }
