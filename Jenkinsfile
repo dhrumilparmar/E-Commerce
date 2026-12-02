@@ -23,7 +23,7 @@ pipeline {
         stage('Backend Build & Test') {
             steps {
                 echo 'Building and testing Spring Boot backend...'
-                sh 'mvn clean test'
+                sh './mvnw clean test'
             }
             post {
                 always {
