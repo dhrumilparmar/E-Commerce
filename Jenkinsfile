@@ -50,6 +50,25 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            when {
+                expression {
+                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: 'dev'
+                    return branch == 'dev' || branch == 'origin/dev'
+                }
+            }
+            steps {
+                echo 'Deploying E-Commerce stack with Docker Compose...'
+                sh '''
+                    if docker compose version >/dev/null 2>&1; then
+                        docker compose -p ecommerce up -d --no-build --force-recreate
+                    else
+                        docker-compose -p ecommerce up -d --no-build --force-recreate
+                    fi
+                '''
+            }
+        }
     }
 
     post {
