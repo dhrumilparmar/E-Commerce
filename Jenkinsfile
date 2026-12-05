@@ -54,8 +54,8 @@ pipeline {
         stage('Deploy') {
             when {
                 expression {
-                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: 'dev'
-                    return branch == 'dev' || branch == 'origin/dev'
+                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: ''
+                    return branch == 'main' || branch == 'origin/main'
                 }
             }
             steps {
